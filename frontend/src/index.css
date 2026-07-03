@@ -1,0 +1,257 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+  @apply bg-gray-50 text-gray-900;
+}
+
+html {
+  width: 100%;
+  min-height: 100%;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+@layer components {
+  .btn {
+    @apply px-4 py-2 rounded-lg font-medium transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .btn-primary {
+    @apply btn bg-primary-600 text-white hover:bg-primary-700 shadow-sm hover:shadow-md;
+  }
+
+  .btn-secondary {
+    @apply btn bg-white border border-gray-200 text-gray-700 hover:bg-gray-50;
+  }
+
+  .btn-danger {
+    @apply btn bg-red-600 text-white hover:bg-red-700 shadow-sm hover:shadow-md shadow-red-100;
+  }
+
+  .btn-warning {
+    @apply btn bg-amber-500 text-white hover:bg-amber-600 shadow-sm hover:shadow-md shadow-amber-100;
+  }
+
+  .input {
+    @apply w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-all;
+  }
+
+  .card {
+    @apply bg-white p-6 rounded-xl shadow-sm border border-gray-100;
+  }
+}
+
+/* ── Estilos de Impresión ── */
+.print-only {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 10mm;
+  }
+
+  /* Ocultar barra lateral, menú superior y contenedor principal no deseado */
+  aside,
+  nav,
+  header {
+    display: none !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .receipt-print {
+    display: block !important;
+    background: white !important;
+    color: black !important;
+  }
+
+  .receipt-box {
+    width: 100% !important;
+    max-width: 190mm !important;
+    margin: 0 auto !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  .screen-only,
+  .no-print {
+    display: none !important;
+  }
+
+  .modal-overlay,
+  .modal-backdrop {
+    background: white !important;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    font-size: 9pt !important;
+  }
+
+  thead {
+    display: table-header-group !important;
+  }
+
+  tr {
+    page-break-inside: avoid !important;
+  }
+
+  th,
+  td {
+    border: 1px solid #d1d5db !important;
+    padding: 4px 6px !important;
+    color: black !important;
+  }
+
+  .print-container {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+  }
+
+  /* Reset overflow variables for printing */
+  .overflow-x-auto,
+  .overflow-y-auto,
+  .overflow-hidden {
+    overflow: visible !important;
+  }
+}
+
+/* ── Animaciones UX ── */
+.animate-in {
+  animation-fill-mode: forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes zoomIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.fade-in {
+  animation-name: fadeIn;
+}
+
+.zoom-in-95 {
+  animation-name: zoomIn;
+}
+
+@media print {
+  body.print-animal-record-mode #root * {
+    visibility: hidden !important;
+  }
+
+  body.print-animal-record-mode .animal-record-print,
+  body.print-animal-record-mode .animal-record-print * {
+    visibility: visible !important;
+  }
+
+  body.print-animal-record-mode .animal-record-print {
+    display: block !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    background: white !important;
+    color: black !important;
+    z-index: 9999 !important;
+  }
+
+  body.print-animal-record-mode aside,
+  body.print-animal-record-mode nav,
+  body.print-animal-record-mode header,
+  body.print-animal-record-mode .no-print,
+  body.print-animal-record-mode .screen-only {
+    display: none !important;
+  }
+
+  /* Global Print Document Mode (FASE 10F.7) */
+  body.print-document-mode #root {
+    display: none !important;
+  }
+
+  body.print-document-mode #global-print-root {
+    display: block !important;
+    visibility: visible !important;
+    position: static !important;
+    width: 100% !important;
+    min-height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+    color: black !important;
+  }
+
+  body.print-document-mode #global-print-root * {
+    visibility: visible !important;
+  }
+
+  body.print-document-mode #global-print-root .print-document,
+  body.print-document-mode #global-print-root .print-only,
+  body.print-document-mode #global-print-root .receipt-print,
+  body.print-document-mode #global-print-root .animal-record-print,
+  body.print-document-mode #global-print-root .print-container {
+    display: block !important;
+    visibility: visible !important;
+    position: static !important;
+    width: 100% !important;
+    background: white !important;
+    color: black !important;
+  }
+
+  body.print-document-mode #global-print-root table {
+    display: table !important;
+    width: 100% !important;
+    border-collapse: collapse !important;
+  }
+
+  body.print-document-mode #global-print-root thead {
+    display: table-header-group !important;
+  }
+
+  body.print-document-mode #global-print-root tbody {
+    display: table-row-group !important;
+  }
+
+  body.print-document-mode #global-print-root tr {
+    display: table-row !important;
+    page-break-inside: avoid !important;
+  }
+
+  body.print-document-mode #global-print-root th,
+  body.print-document-mode #global-print-root td {
+    display: table-cell !important;
+  }
+}

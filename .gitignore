@@ -1,0 +1,47 @@
+# === Node.js ===
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# === Variables de entorno (NUNCA subir al repositorio) ===
+.env
+.env.local
+.env.*.local
+backend/.env
+frontend/.env
+
+# === Builds de producción ===
+dist/
+build/
+
+# === Prisma (generados automáticamente) ===
+backend/node_modules/.prisma/
+
+# === Sistema Operativo ===
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# === Editores ===
+.vscode/settings.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# === Logs ===
+logs/
+*.log
+
+# === Backups de Base de Datos ===
+database_backups/*.backup
+database_backups/*.sql
+database_backups/*.dump
+!database_backups/.gitkeep
+
+backend/uploads/animales/*
+!backend/uploads/animales/.gitkeep
+
+database_backups/*.zip
